@@ -1,3 +1,3 @@
 # Burnoutinho 🔥
 
-## Jogo construído como hobbie com o objetivo de praticar conceitos de programação.
+Jogo construído como hobbie com o objetivo de praticar conceitos de programação.
