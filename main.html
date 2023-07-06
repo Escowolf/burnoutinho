@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Burnoutinho</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+        }
+        canvas {
+            background-color: #000;
+            display: block;
+            margin: 0 auto;
+        }
+		.character {
+            width: 50px;
+            height: 50px;
+            background-color: red;
+        }
+		
+    </style>
+</head>
+<body>
+    <canvas id="gameCanvas" width="800" height="600">
+	<div id="char" class="character"></div>
+		
+	</canvas>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+    var canvas = document.getElementById("gameCanvas");
+    var context = canvas.getContext("2d");
+
+    // Variáveis de posição e velocidade do personagem
+    var characterX = 100;
+    var characterY = 100;
+    var characterSpeed = 4;
+
+    // Função para desenhar o personagem
+    function drawCharacter() {
+        context.fillStyle = "red";
+        context.fillRect(characterX, characterY, 20, 20);
+    }
+
+    // Função para atualizar a posição do personagem
+    function updateCharacter() {
+        if (keys.ArrowUp) {
+            characterY -= characterSpeed;
+        }
+        if (keys.ArrowDown) {
+            characterY += characterSpeed;
+        }
+        if (keys.ArrowLeft) {
+            characterX -= characterSpeed;
+        }
+        if (keys.ArrowRight) {
+            characterX += characterSpeed;
+        }
+    }
+
+    // Objeto para armazenar o estado das teclas pressionadas
+    var keys = {};
+
+    // Função para lidar com eventos de teclado
+    function handleKeyDown(event) {
+        keys[event.key] = true;
+    }
+
+    function handleKeyUp(event) {
+        keys[event.key] = false;
+    }
+
+    // Adicionar os listeners de eventos de teclado
+    window.addEventListener("keydown", handleKeyDown);
+    window.addEventListener("keyup", handleKeyUp);
+
+    // Loop principal do jogo
+    function gameLoop() {
+        // Limpar o canvas
+        context.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Atualizar a posição do personagem
+        updateCharacter();
+
+        // Desenhar o personagem
+        drawCharacter();
+
+        // Chamar a próxima iteração do loop
+        requestAnimationFrame(gameLoop);
+    }
+
+    // Iniciar o loop do jogo
+    gameLoop();
+});
+    </script>
+</body>
+</html>
