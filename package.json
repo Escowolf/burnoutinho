@@ -1,0 +1,38 @@
+{
+  "name": "burnoutinho",
+  "version": "1.0.0",
+  "description": "Landing page para divulgação de jogo ",
+  "main": "index.js",
+  "scripts": {
+    "start": "react-scripts start",
+    "build": "react-scripts build",
+    "test": "react-scripts test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "burnoutinho"
+  },
+  "keywords": [
+    "game"
+  ],
+  "author": "Ezequiel Silva (Escobar)",
+  "license": "ISC",
+  "browserslist": {
+    "production": [
+      ">0.2%",
+      "not dead",
+      "not op_mini all"
+    ],
+    "development": [
+      "last 1 chrome version",
+      "last 1 firefox version",
+      "last 1 safari version"
+    ]
+  },
+  "dependencies": {
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "react-router-dom": "^6.22.3",
+    "react-scripts": "^5.0.1"
+  }
+}
