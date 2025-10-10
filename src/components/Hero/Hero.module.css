@@ -1,0 +1,192 @@
+.hero {
+  padding: 160px 0 100px;
+  background: linear-gradient(135deg, #fff 0%, #f8f9fa 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -10%;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,90,53,0.1) 0%, rgba(255,90,53,0) 70%);
+  z-index: 0;
+}
+
+.heroContent {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.heroText h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  line-height: 1.1;
+  margin-bottom: 20px;
+  color: var(--secondary);
+}
+
+.heroText h1 span {
+  color: var(--primary);
+  position: relative;
+}
+
+.heroText h1 span::after {
+  content: '';
+  position: absolute;
+  bottom: 5px;
+  left: 0;
+  width: 100%;
+  height: 8px;
+  background-color: rgba(255, 90, 53, 0.2);
+  z-index: -1;
+}
+
+.heroText p {
+  font-size: 1.2rem;
+  color: var(--gray);
+  margin-bottom: 30px;
+}
+
+.ctaButton {
+  padding: 14px 32px;
+  background-color: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--radius);
+  font-weight: 600;
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 14px rgba(255, 90, 53, 0.3);
+}
+
+.ctaButton:hover {
+  background-color: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 90, 53, 0.4);
+}
+
+.heroVisual {
+  position: relative;
+  display: flex;
+  justify-content: center;
+}
+
+.phoneMockup {
+  width: 280px;
+  height: 560px;
+  background: var(--dark);
+  border-radius: 40px;
+  position: relative;
+  box-shadow: var(--shadow), 0 0 0 10px rgba(42, 45, 67, 0.05);
+  overflow: hidden;
+}
+
+.phoneScreen {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, #FF9A8B 0%, #FF6A88 55%, #FF5A35 100%);
+  border-radius: 30px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  text-align: center;
+}
+
+.gameCharacter {
+  width: 150px;
+  height: 150px;
+  background-color: white;
+  border-radius: 50%;
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 3rem;
+  color: var(--primary);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+.floatingElements {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.floatingElement {
+  position: absolute;
+  background: white;
+  border-radius: 10px;
+  padding: 10px;
+  box-shadow: var(--shadow);
+  font-weight: 600;
+  color: var(--secondary);
+}
+
+.element1 {
+  top: 10%;
+  left: 10%;
+  animation: float 6s ease-in-out infinite;
+}
+
+.element2 {
+  top: 60%;
+  right: 10%;
+  animation: float 8s ease-in-out infinite 1s;
+}
+
+.element3 {
+  bottom: 20%;
+  left: 5%;
+  animation: float 7s ease-in-out infinite 0.5s;
+}
+
+@media (max-width: 992px) {
+  .heroContent {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  
+  .heroText h1 {
+    font-size: 2.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    padding: 140px 0 80px;
+  }
+  
+  .heroText h1 {
+    font-size: 2.3rem;
+  }
+  
+  .phoneMockup {
+    width: 240px;
+    height: 480px;
+  }
+}
+
+@media (max-width: 576px) {
+  .heroText h1 {
+    font-size: 2rem;
+  }
+  
+  .ctaButton {
+    padding: 12px 24px;
+  }
+}
