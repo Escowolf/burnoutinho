@@ -3,7 +3,7 @@ import styles from './Hero.module.css';
 
 const Hero = () => {
   return (
-    <section className={styles.hero}>
+    <section id="hero" className={styles.hero}>
       <div className="container">
         <div className={styles.heroContent}>
           <div className={styles.heroText}>
