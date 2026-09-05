@@ -1,29 +1,48 @@
 .features {
-  background-color: white;
-  padding: 100px 0;
+  background: linear-gradient(180deg, #fff 0%, #fff8f5 100%);
+  padding: 72px 0;
+}
+
+.sectionHeader {
+  max-width: 680px;
+  margin: 0 auto 36px;
+  text-align: center;
+}
+
+.sectionHeader h2 {
+  margin-bottom: 10px;
+  color: var(--secondary);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 1.1;
+}
+
+.sectionHeader p {
+  color: var(--gray);
+  font-size: 1.05rem;
 }
 
 .featuresGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 30px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
 }
 
 .featureCard {
   background: white;
   border-radius: var(--radius);
-  padding: 30px;
+  padding: 26px;
   box-shadow: var(--shadow);
   transition: var(--transition);
-  border-top: 3px solid transparent;
-  opacity: 0;
-  transform: translateY(20px);
+  border: 1px solid rgba(42, 45, 67, 0.08);
+  border-top: 3px solid var(--primary);
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .featureCard:hover {
   transform: translateY(-5px);
   box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
-  border-top: 3px solid var(--primary);
+  border-color: rgba(255, 90, 53, 0.35);
 }
 
 .featureIcon {
@@ -52,7 +71,11 @@
 
 @media (max-width: 768px) {
   .features {
-    padding: 80px 0;
+    padding: 56px 0;
+  }
+
+  .sectionHeader {
+    margin-bottom: 28px;
   }
   
   .featureCard {
@@ -61,5 +84,12 @@
   
   .featuresGrid {
     grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+  .featuresGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }

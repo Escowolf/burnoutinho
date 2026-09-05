@@ -1,0 +1,12 @@
+{
+  "preparation": [
+    { "id": "pause", "label": "Pausa consciente", "hint": "-10 estresse, +1 foco" },
+    { "id": "care", "label": "Respirar e se cuidar", "hint": "+12 vida, +2 foco" },
+    { "id": "memory", "label": "Revisar memória", "hint": "+1 resiliência, +4 insights" }
+  ],
+  "run": [
+    { "id": "dodge", "label": "Desviar da horda", "hint": "+6 insights" },
+    { "id": "collect", "label": "Coletar fragmento", "hint": "+12 insights, +1 memória" },
+    { "id": "focus", "label": "Usar Foco", "hint": "-22 estresse" }
+  ]
+}

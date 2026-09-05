@@ -1,7 +1,16 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import styles from './Header.module.css';
 
 const Header = () => {
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setVisible(window.scrollY > 48);
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
   const scrollToSection = (sectionId) => {
     const element = document.getElementById(sectionId);
     if (element) {
@@ -10,10 +19,10 @@ const Header = () => {
   };
 
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} ${visible ? styles.visible : ''}`}>
       <div className="container">
         <div className={styles.headerContent}>
-          <button 
+          <button
             onClick={() => scrollToSection('hero')} 
             className={styles.logo}
           >
@@ -21,10 +30,10 @@ const Header = () => {
           </button>
           <nav>
             <button 
-              onClick={() => scrollToSection('about')} 
+              onClick={() => scrollToSection('simulation')} 
               className={styles.ctaButton}
             >
-              Saiba Mais
+              ▶ COMEÇAR MAIS UM DIA
             </button>
           </nav>
         </div>
