@@ -1,6 +1,6 @@
 .hero {
-  min-height: 825px;
-  padding: 170px 0 150px;
+  min-height: 100svh;
+  padding: clamp(92px, 17vh, 170px) 0 clamp(90px, 13vh, 150px);
   background: #fffdf5;
   position: relative;
   overflow: hidden;
@@ -9,7 +9,7 @@
 .kicker { color: var(--primary); font-size: .76rem; font-weight: 800; letter-spacing: .12em; margin-bottom: 18px; }
 .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); margin-right: 8px; box-shadow: 0 0 0 5px rgba(255,90,53,.12); }
 .actions { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-.heroMeta { display: flex; gap: 17px; align-items: center; color: var(--secondary); font-size: .88rem; margin-top: 34px; padding: 14px 18px; border: 1px solid #eadfce; border-radius: 7px; max-width: 665px; background: rgba(255,250,239,.8); }
+.heroMeta { display: flex; flex-wrap: nowrap; gap: 13px; align-items: center; justify-content: center; color: #392752; font-size: .8rem; margin: 34px auto 0; padding: 12px 16px; border: 1px solid #eadfce; border-radius: 7px; max-width: max-content; white-space: nowrap; background: rgba(255,250,239,.72); }
 .heroMeta b { color: var(--primary); font-size: 1.05rem; }
 
 .hero::before {
@@ -35,21 +35,42 @@
   z-index: 1;
 }
 
-.heroText h1 {
-  font-size: 4.4rem;
-  font-weight: 900;
+@media (prefers-reduced-motion: reduce) {
+  .hero * { animation: none !important; }
+}
+
+.gameTitle { grid-column: 1 / -1; text-align: center; font-size: clamp(4rem, 9vw, 8rem); line-height: .9; font-weight: 900; letter-spacing: -.08em; color: #211346; margin-bottom: -18px; }
+.gameTitle span { color: #f2381d; }
+
+.heroText h2 {
+  font-size: clamp(1.8rem, 3.2vw, 2.45rem);
+  font-weight: 800;
   line-height: 1.1;
   margin-bottom: 20px;
   color: #201040;
   letter-spacing: -.045em;
+  white-space: nowrap;
+  opacity: .92;
+  animation: sloganReveal .8s ease both;
 }
 
-.heroText h1 span {
-  color: var(--primary);
+.heroText { grid-column: 1 / -1; text-align: center; }
+.heroText p { margin-left: auto; margin-right: auto; }
+.heroText .quietMessage { margin: -10px auto 20px; color: #8f849f; font-size: .78rem !important; font-style: italic; letter-spacing: .03em; }
+.actions { justify-content: center; }
+.heroMeta { margin-left: auto; margin-right: auto; justify-content: center; }
+
+.heroText h2 span {
+  color: inherit;
   position: relative;
 }
 
-.heroText h1 span::after { display: none; }
+.heroText h2 span::after { display: none; }
+
+@keyframes sloganReveal {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: .92; transform: translateY(0); }
+}
 
 .heroText p {
   font-size: 1.2rem;
@@ -180,9 +201,19 @@
     gap: 40px;
   }
   
-  .heroText h1 {
-    font-size: 3.2rem;
+  .heroText h2 {
+    font-size: 2.45rem;
   }
+}
+
+@media (max-height: 700px) and (min-width: 769px) {
+  .hero { padding-top: 92px; padding-bottom: 88px; }
+  .heroContent { gap: 28px; }
+  .heroText h2 { font-size: 2rem; margin-bottom: 12px; }
+  .heroText p { font-size: 1rem; margin-bottom: 18px; }
+  .heroMeta { margin-top: 20px; padding: 10px 14px; }
+  .routeMap { height: 340px; }
+  .hero::after { height: 72px; }
 }
 
 @media (max-width: 768px) {
@@ -190,11 +221,14 @@
     padding: 140px 0 80px;
   }
   
-  .heroText h1 {
-    font-size: 2.3rem;
+  .heroText h2 {
+    font-size: clamp(1.05rem, 5.5vw, 1.8rem);
   }
 
-  .heroMeta { gap: 8px; flex-wrap: wrap; }
+  .heroText p { max-width: 100%; font-size: .98rem; }
+  .heroText p br { display: none; }
+
+  .heroMeta { gap: 8px; font-size: .7rem; padding: 10px 11px; }
   
   .phoneMockup {
     width: 240px;
@@ -203,9 +237,13 @@
 }
 
 @media (max-width: 576px) {
-  .heroText h1 {
-    font-size: 2rem;
+  .hero { padding-left: 0; padding-right: 0; }
+  .gameTitle { font-size: clamp(2.35rem, 12.5vw, 4rem); letter-spacing: -.1em; }
+  .heroText h2 {
+    font-size: clamp(1.15rem, 5.5vw, 1.9rem);
   }
+  .heroMeta { width: 100%; max-width: 100%; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; }
+  .heroMeta::-webkit-scrollbar { display: none; }
   
   .ctaButton {
     padding: 12px 24px;

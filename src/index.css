@@ -25,6 +25,11 @@ body {
   overflow-x: hidden;
 }
 
+.aboutChallenge { position: relative; }
+.aboutChallenge > section { margin: 0; }
+.aboutChallenge > section:first-child { padding-bottom: 72px; }
+.aboutChallenge > section:last-child { padding-top: 72px; }
+
 .container {
   width: 100%;
   max-width: 1200px;

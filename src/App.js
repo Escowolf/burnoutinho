@@ -3,7 +3,6 @@ import Header from './components/Header/Header';
 import Hero from './components/Hero/Hero';
 import About from './components/About/About';
 import Challenge from './components/Challenge/Challenge';
-import Features from './components/Features/Features';
 import CtaSection from './components/CtaSection/CtaSection';
 import Footer from './components/Footer/Footer';
 import GameContainer from './GameContainer/GameContainer';
@@ -14,9 +13,10 @@ function App() {
     <div className="App">
       <Header />
       <Hero />
-      <About />
-      <Challenge />
-      <Features />
+      <div className="aboutChallenge">
+        <About />
+        <Challenge />
+      </div>
       <GameContainer />
       <CtaSection />
       <Footer />
