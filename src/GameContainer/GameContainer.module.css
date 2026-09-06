@@ -5,16 +5,48 @@
 .eyebrow { color: var(--primary); font-weight: 800; letter-spacing: .12em; font-size: .75rem; }
 .header h2 { color: var(--secondary); font-size: 1.6rem; margin: 0; }
 .header p { color: var(--gray); }
-.game { max-width: 1120px; min-height: 650px; margin: auto; overflow: hidden; background: var(--secondary); border-radius: 12px; color: white; box-shadow: 0 24px 70px rgba(42,45,67,.24); }
+.game { max-width: 1120px; min-height: 650px; margin: auto; overflow: hidden; background: var(--secondary); border-radius: 12px; color: white; box-shadow: 0 24px 70px rgba(42,45,67,.24); display: flex; flex-direction: column; }
 .gameTopbar { min-height: 58px; display: flex; align-items: center; gap: 24px; padding: 12px 22px; border-bottom: 1px solid rgba(255,255,255,.12); background: #24283d; }.gameTopbar strong { margin-right: auto; color: var(--accent); }.gameTopbar span { color: #d9dbea; font-size: .82rem; font-weight: 700; }.gameplayStage { min-height: 590px; padding: 28px; text-align: center; }.interactionPanel { width: min(680px, calc(100% - 40px)); min-height: 420px; margin: 48px auto; padding: 34px; border: 1px solid rgba(255,255,255,.14); border-radius: 8px; background: #363a55; text-align: center; }.gameplayStage h3, .interactionPanel h3 { font-size: 1.55rem; margin-bottom: 6px; }.gameplayStage > p, .interactionPanel > p { color: #d9dbea; }
+.statusMeter { width: min(180px, 25vw); min-width: 112px; }
+.statusMeter span { display: flex; justify-content: space-between; margin-bottom: 5px; font-size: .7rem; }
+.statusMeter b { color: white; font-size: .68rem; }
+.meterTrack { height: 7px; overflow: hidden; border: 1px solid rgba(255,255,255,.1); border-radius: 999px; background: #171a2b; box-shadow: inset 0 1px 3px rgba(0,0,0,.4); }
+.meterTrack i { display: block; height: 100%; min-width: 2px; border-radius: inherit; transition: width .35s ease; }
+.lifeMeter { background: linear-gradient(90deg, #49c46d, #8ee384); box-shadow: 0 0 8px rgba(73,196,109,.45); }
+.stressMeter { background: linear-gradient(90deg, #ffb13b, #ff5c45); box-shadow: 0 0 8px rgba(255,92,69,.45); }
+.gameTopbar .resource { white-space: nowrap; }
 .status { display: grid; grid-template-columns: 1fr 1fr 120px; gap: 24px; align-items: end; margin-bottom: 24px; }
 .phaseBar { display: flex; justify-content: space-between; gap: 8px; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,.12); color: #858aa5; font-size: .72rem; font-weight: 800; text-transform: uppercase; letter-spacing: .04em; }.phaseBar span { flex: 1; }.phaseBar .activePhase { color: var(--accent); }.phaseBar .donePhase { color: #a8d9a1; }
 .status span { display: block; color: #c9ccda; font-size: .8rem; }.status strong { display: block; font-size: 1.3rem; margin: 3px 0 6px; }.track { height: 8px; background: #454960; border-radius: 8px; overflow: hidden; }.track i { display: block; height: 100%; background: var(--primary); border-radius: inherit; transition: width .3s; }.track i.health { background: var(--accent); }
 .card { background: #363a55; border-radius: 14px; padding: 38px; text-align: center; }.progress { color: var(--accent); font-size: .75rem; font-weight: 800; letter-spacing: .1em; }.character { font-size: 3.5rem; margin: 14px 0 4px; }.card h3 { font-size: 1.7rem; margin-bottom: 8px; }.card p { color: #d9dbea; }.options { display: flex; gap: 14px; justify-content: center; margin-top: 28px; }.options button, .restart { border: 0; border-radius: 10px; padding: 14px 18px; cursor: pointer; background: var(--primary); color: white; font-weight: 700; transition: transform .2s, background .2s; }.options button:hover, .restart:hover { transform: translateY(-2px); background: var(--primary-dark); }.options small { display: block; opacity: .75; font-weight: 400; margin-top: 4px; }.restart { margin-top: 24px; background: var(--accent); color: var(--secondary); }
 .options button:disabled { opacity: .4; cursor: not-allowed; transform: none; }.notice { display: block; color: #aeb2c7; margin-top: 24px; }
-.world { position: relative; width: min(100%, 680px); height: 280px; margin: 24px auto 14px; overflow: hidden; border: 2px solid #596078; border-radius: 12px; background: #252a42; background-image: linear-gradient(#ffffff08 1px, transparent 1px), linear-gradient(90deg, #ffffff08 1px, transparent 1px); background-size: 34px 34px; }.worldLabel { position: absolute; top: 12px; left: 14px; color: #aeb2c7; font-size: .7rem; font-weight: 800; letter-spacing: .12em; }.playerToken { position: absolute; width: 22px; height: 22px; margin: -11px; border: 4px solid var(--accent); border-radius: 50%; background: var(--primary); color: transparent; transition: left .2s, top .2s; }.worldPoint, .worldExit { position: absolute; transform: translate(-50%, -50%); border: 1px solid rgba(255,255,255,.35); border-radius: 50%; width: 54px; height: 54px; cursor: pointer; background: #454960; color: var(--accent); font-size: 1.4rem; }.worldPoint small, .worldExit small { display: block; width: 100px; margin-left: -23px; color: #d9dbea; font-size: .65rem; }.worldPoint:hover, .worldExit:hover { border-color: var(--accent); }.worldExit { left: 88%; top: 78%; border-radius: 8px; width: 78px; height: 48px; color: white; background: var(--primary); font-size: .7rem; font-weight: 800; }.controls { display: grid; grid-template-columns: repeat(4, 42px); gap: 6px; justify-content: center; }.controls button { border: 1px solid #596078; border-radius: 7px; background: #454960; color: white; cursor: pointer; padding: 8px; }.controls button:hover { background: #5a607b; }
+.world { position: relative; width: min(100%, 680px); height: 280px; margin: 24px auto 14px; overflow: hidden; border: 2px solid #596078; border-radius: 12px; }.worldLabel { position: absolute; top: 12px; left: 14px; color: #aeb2c7; font-size: .7rem; font-weight: 800; letter-spacing: .12em; }.playerToken { position: absolute; width: 22px; height: 22px; margin: -11px; border: 4px solid var(--accent); border-radius: 50%; background: var(--primary); color: transparent; transition: left .2s, top .2s; }.worldPoint, .worldExit { position: absolute; transform: translate(-50%, -50%); border: 1px solid rgba(255,255,255,.35); border-radius: 50%; width: 54px; height: 54px; cursor: pointer; background: #454960; color: var(--accent); font-size: 1.4rem; }.worldPoint small, .worldExit small { display: block; width: 100px; margin-left: -23px; color: #d9dbea; font-size: .65rem; }.worldPoint:hover, .worldExit:hover { border-color: var(--accent); }.worldExit { left: 88%; top: 78%; border-radius: 8px; width: 78px; height: 48px; color: white; background: var(--primary); font-size: .7rem; font-weight: 800; }.controls { display: grid; grid-template-columns: repeat(4, 42px); gap: 6px; justify-content: center; }.controls button { border: 1px solid #596078; border-radius: 7px; background: #454960; color: white; cursor: pointer; padding: 8px; }.controls button:hover { background: #5a607b; }
 .hubActions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 24px auto 8px; max-width: 620px; }.hubActions button, .backButton, .dialogueBox button { border: 1px solid rgba(255,255,255,.18); border-radius: 10px; padding: 14px 18px; cursor: pointer; background: #454960; color: white; font-weight: 700; }.hubActions button:hover, .backButton:hover, .dialogueBox button:hover { background: #555a75; }.hubActions small, .archetypes small { display: block; color: #bfc3d2; font-weight: 400; margin-top: 4px; }.backButton { margin-top: 24px; }.archetypes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 24px; }.archetype, .lockedArchetype { min-height: 86px; text-align: left; border: 1px solid rgba(255,255,255,.18); border-radius: 10px; padding: 14px; cursor: pointer; background: #454960; color: white; }.archetype:hover { border-color: var(--accent); }.lockedArchetype { opacity: .45; cursor: not-allowed; }.dialogueBox { margin-top: 18px; padding: 18px; text-align: left; border-left: 3px solid var(--accent); background: rgba(255,255,255,.06); }.dialogueBox p { margin: 6px 0 14px; }.dialogueBox button { padding: 9px 12px; }
+.world > .hubActions { position: absolute; z-index: 12; left: 10px; right: 10px; bottom: 10px; margin: 0; max-width: none; }
+.world > .controlHint { position: absolute; z-index: 11; left: 12px; bottom: 4px; }
 .gameplayStage .world { width: 100%; height: 390px; touch-action: none; user-select: none; }.joystick { position: absolute; z-index: 10; width: 88px; height: 88px; margin: -44px; border: 2px solid rgba(255,255,255,.65); border-radius: 50%; background: rgba(22,25,40,.55); pointer-events: none; }.joystick i { position: absolute; left: 50%; top: 50%; width: 36px; height: 36px; margin: -18px; border-radius: 50%; background: var(--accent); box-shadow: 0 3px 14px rgba(0,0,0,.35); }.controlHint { color: #9297ae; font-size: .68rem; font-weight: 800; letter-spacing: .08em; }.controlHint span { font-weight: 500; letter-spacing: 0; }
+.calmStage { flex: 1; min-height: 0; padding: 0; }
+.gameplayStage .calmWorld { width: 100%; max-width: none; height: 100%; min-height: 590px; margin: 0; border: 0; border-radius: 0; }
+.worldHud { position: absolute; z-index: 4; top: 18px; left: 18px; display: flex; flex-direction: column; align-items: flex-start; padding: 10px 13px; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; background: rgba(26,29,48,.76); backdrop-filter: blur(8px); text-align: left; pointer-events: none; }
+.worldHud strong { color: white; font-size: .9rem; text-transform: uppercase; letter-spacing: .1em; }
+.worldHud span { margin-top: 3px; color: #bfc3d2; font-size: .68rem; }
+.runMeta { position: absolute; z-index: 4; top: 18px; right: 18px; padding: 11px 13px; border: 1px solid rgba(255,255,255,.12); border-radius: 10px; background: rgba(26,29,48,.76); backdrop-filter: blur(8px); color: #d9dbea; font-size: .7rem; font-weight: 800; letter-spacing: .1em; }
+.runMeta b { margin: 0 5px; color: var(--accent); }
+.runActions { position: absolute; z-index: 12; right: 18px; bottom: 18px; }
+.runActions button { min-height: 58px; border: 1px solid rgba(255,215,83,.45); border-radius: 10px; padding: 10px 18px; cursor: pointer; background: rgba(52,56,83,.94); box-shadow: 0 10px 28px rgba(0,0,0,.3); color: white; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+.runActions button:hover { border-color: var(--accent); background: #555a75; }
+.runActions small { display: block; margin-top: 4px; color: #bfc3d2; font-weight: 400; text-transform: none; letter-spacing: 0; }
+.runNotice { position: absolute; z-index: 4; left: 50%; bottom: 18px; max-width: 52%; transform: translateX(-50%); color: #9297ae; font-size: .68rem; }
+.world:has(.joystick) .playerToken { animation: mobileWalk .28s ease-in-out infinite alternate; }
+@keyframes mobileWalk {
+  from { scale: 1 .92; box-shadow: 0 3px 7px rgba(0,0,0,.28); }
+  to { scale: .92 1.08; box-shadow: 0 7px 12px rgba(0,0,0,.18); }
+}
+.calmWorld .worldPoint, .calmWorld .worldExit { box-shadow: 0 7px 22px rgba(0,0,0,.22); }
+.calmWorld .hubActions { left: 50%; right: auto; bottom: 18px; width: min(360px, calc(100% - 32px)); transform: translateX(-50%); grid-template-columns: 1fr; }
+.calmWorld .hubActions button { min-height: 58px; border-color: rgba(255,215,83,.45); background: rgba(52,56,83,.94); box-shadow: 0 10px 28px rgba(0,0,0,.3); text-transform: uppercase; letter-spacing: .06em; }
+.calmWorld .hubActions small { text-transform: none; letter-spacing: 0; }
+.calmWorld > .controlHint { left: 18px; bottom: 18px; }
 @media (pointer: coarse) { .controlHint { font-size: 0; }.controlHint span { font-size: .72rem; }.controlHint span::before { content: 'Toque e '; } }
 @media (max-width: 700px) { .simulation { min-height: 100svh; padding: 88px 0 28px; }.header h2 { font-size: 2rem; }.game { padding: 18px; border-radius: 14px; }.phaseBar { overflow-x: auto; justify-content: flex-start; }.phaseBar span { min-width: 105px; }.status { grid-template-columns: 1fr 1fr; gap: 14px; }.status > div:last-child { grid-column: 1 / -1; }.card { padding: 28px 18px; }.options { flex-direction: column; }.hubActions, .archetypes { grid-template-columns: 1fr; } }
 @media (max-width: 700px) { .header { display: grid; grid-template-columns: 1fr auto; }.header h2 { grid-column: 1 / -1; font-size: 1.4rem; }.fullscreenButton { margin: 0; }.game { min-height: 620px; padding: 0; }.gameTopbar { gap: 12px; overflow-x: auto; padding: 12px 14px; }.gameTopbar span { white-space: nowrap; }.gameplayStage { padding: 18px 12px; }.gameplayStage .world { height: 340px; }.interactionPanel { width: calc(100% - 24px); margin: 24px auto; padding: 24px 16px; } }
@@ -36,6 +68,34 @@
   .hubActions { gap: 10px; margin-top: 16px; }
   .hubActions button, .backButton, .dialogueBox button, .options button, .restart { min-height: 48px; }
   .interactionPanel { min-height: 0; width: 100%; margin: 18px auto; padding: 24px 14px; }
+}
+
+/* Telefones estreitos: o jogo ocupa a largura útil e o topo não vira uma
+   faixa ilegível. */
+@media (max-width: 380px) and (orientation: portrait) {
+  .simulation { padding: 48px 0 12px; }
+  .simulation > :global(.container) { padding: 0 6px; }
+  .header { grid-template-columns: 1fr; margin-bottom: 8px; }
+  .header h2 { grid-column: auto; font-size: 1.05rem; }
+  .eyebrow { font-size: .58rem; }
+  .fullscreenButton { position: absolute; right: 0; top: 0; padding: 7px 9px; font-size: .65rem; }
+  .game { border-radius: 8px; }
+  .gameTopbar { display: grid; grid-template-columns: 1fr 1fr; gap: 5px 9px; padding: 9px 10px; }
+  .gameTopbar strong { grid-column: 1 / -1; min-width: 0; }
+  .gameTopbar span { font-size: .68rem; }
+  .gameplayStage { padding: 12px 8px 14px; }
+  .gameplayStage > p { font-size: .78rem; line-height: 1.35; }
+  .gameplayStage .world { height: min(55svh, 300px); min-height: 220px; margin: 12px auto 10px; border-radius: 8px; }
+  .worldLabel { top: 9px; left: 10px; font-size: .58rem; }
+  .worldPoint { width: 58px; height: 58px; font-size: 1.1rem; }
+  .worldPoint small { width: 76px; margin-left: -17px; font-size: .55rem; }
+  .worldExit { width: 72px; height: 48px; font-size: .58rem; }
+  .worldExit small { width: 82px; margin-left: -12px; font-size: .52rem; }
+  .playerToken { width: 18px; height: 18px; margin: -9px; border-width: 3px; }
+  .hubActions { grid-template-columns: 1fr; margin: 10px auto 4px; }
+  .hubActions button { padding: 10px 12px; font-size: .78rem; }
+  .hubActions small { font-size: .65rem; }
+  .notice { font-size: .65rem; line-height: 1.3; }
 }
 
 /* Landscape em celulares: usa a altura disponível para manter o mapa visível. */
@@ -160,4 +220,36 @@
   .simulation:fullscreen .card {
     padding: 24px 16px;
   }
+}
+
+/* A Zona Calma funciona como uma tela de jogo: o mapa é a superfície inteira,
+   enquanto título, ajuda e interação viram elementos de HUD. */
+@media (max-width: 700px) {
+  .gameplayStage.calmStage { min-height: 568px; padding: 0; }
+  .gameplayStage .calmWorld { height: 100%; min-height: 568px; margin: 0; border-radius: 0; }
+}
+
+@media (max-width: 380px) and (orientation: portrait) {
+  .gameplayStage.calmStage { min-height: 568px; padding: 0; }
+  .gameplayStage .calmWorld { height: 100%; min-height: 568px; margin: 0; border-radius: 0; }
+  .worldHud { top: 12px; left: 12px; right: 12px; padding: 9px 11px; }
+  .worldHud span { font-size: .62rem; }
+  .runMeta { top: 82px; left: 12px; right: auto; padding: 8px 10px; font-size: .58rem; }
+  .runNotice { display: none; }
+  .calmWorld > .controlHint { left: 12px; bottom: 12px; }
+}
+
+@media (max-width: 900px) and (orientation: landscape) {
+  .gameplayStage.calmStage { min-height: calc(100svh - 88px); padding: 0; }
+  .gameplayStage .calmWorld { height: 100%; min-height: calc(100svh - 88px); margin: 0; }
+}
+
+/* Mantém a ação contextual dentro da área realmente visível em qualquer
+   altura de celular, inclusive navegadores com barras dinâmicas. */
+@media (max-width: 700px) {
+  .calmGame { height: 100svh; min-height: 0; max-height: 620px; }
+  .calmGame .calmStage { min-height: 0; overflow: hidden; }
+  .calmGame .calmWorld { height: 100%; min-height: 0; }
+  .calmWorld .hubActions { bottom: max(12px, env(safe-area-inset-bottom)); }
+  .calmWorld:has(.hubActions:not(:empty)) > .controlHint { bottom: calc(max(12px, env(safe-area-inset-bottom)) + 70px); }
 }
