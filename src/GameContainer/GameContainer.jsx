@@ -21,6 +21,7 @@ function WebSimulation() {
   const [position, setPosition] = useState({ x: 50, y: 68 });
   const [facing, setFacing] = useState('down');
   const [isMoving, setIsMoving] = useState(false);
+  const [nearbyPlace, setNearbyPlace] = useState(null);
   const [objective, setObjective] = useState(0);
   const [runTimeLeft, setRunTimeLeft] = useState(RUN_TIME_LIMIT);
   const [archetype, setArchetype] = useState(null);
@@ -131,12 +132,39 @@ function WebSimulation() {
   const stopJoystick = () => { joystickRef.current = { ...joystickRef.current, active: false, dx: 0, dy: 0 }; setJoystick((current) => ({ ...current, active: false, dx: 0, dy: 0 })); };
   const toggleFullscreen = () => (!document.fullscreenElement ? ref.current?.requestFullscreen?.() : document.exitFullscreen?.());
   const distanceTo = (point) => Math.hypot(position.x - point.x, position.y - point.y);
-  const nearArchetypes = distanceTo({ x: 22, y: 30 }) < 16;
-  const nearUpgrades = distanceTo({ x: 76, y: 32 }) < 16;
-  const nearExit = distanceTo({ x: 88, y: 78 }) < 18;
+  const nearbyDistance = Math.max(5, Math.min(9, 640 / (typeof window === 'undefined' ? 800 : window.innerWidth)));
+  const nearArchetypes = distanceTo({ x: 22, y: 30 }) < nearbyDistance;
+  const nearUpgrades = distanceTo({ x: 76, y: 32 }) < nearbyDistance;
+  const nearExit = distanceTo({ x: 88, y: 78 }) < nearbyDistance + 2;
+  const interactWith = (place) => {
+    const targets = { archetypes: { x: 22, y: 30 }, upgrades: { x: 76, y: 32 }, portal: { x: 88, y: 78 } };
+    const target = targets[place];
+    setNearbyPlace(place);
+    if (distanceTo(target) <= nearbyDistance + (place === 'portal' ? 2 : 0)) {
+      if (place === 'archetypes') setHub('dialogue');
+      if (place === 'upgrades') setHub('upgrades');
+      if (place === 'portal') enterRun();
+      return;
+    }
+    setNotice(place === 'archetypes' ? 'Chegue perto do ponto de encontro para conversar.' : place === 'upgrades' ? 'Chegue perto do santuário para ver as melhorias.' : 'Chegue perto do portal para iniciar uma run.');
+    const dx = target.x - position.x;
+    const dy = target.y - position.y;
+    setFacing(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
+    setIsMoving(true);
+    const started = performance.now();
+    const duration = Math.min(1300, Math.max(350, Math.hypot(dx, dy) * 18));
+    const animate = (now) => {
+      const progress = Math.min(1, (now - started) / duration);
+      const eased = progress * progress * (3 - 2 * progress);
+      setPosition({ x: position.x + dx * eased, y: position.y + dy * eased });
+      if (progress < 1) requestAnimationFrame(animate);
+      else { setIsMoving(false); setNearbyPlace(place); }
+    };
+    requestAnimationFrame(animate);
+  };
   const joystickVisual = joystick.active && <div className={styles.joystick} style={{ left: joystick.x, top: joystick.y }}><i style={{ transform: `translate(${joystick.dx}px, ${joystick.dy}px)` }} /></div>;
   const player = <div aria-label="Neri" className={`${styles.playerToken} ${isMoving ? styles.playerMoving : ''} ${styles[`facing${facing[0].toUpperCase()}${facing.slice(1)}`]}`} style={{ left: `${position.x}%`, top: `${position.y}%` }}><span className={styles.playerHair} /><span className={styles.playerFace}><i /><i /></span><span className={styles.playerBody} /><span className={styles.playerBag} /></div>;
-  const calm = hub === 'main' && <GameTerrain className={`${styles.world} ${styles.calmWorld}`} onPointerDown={startJoystick} onPointerMove={dragJoystick} onPointerUp={stopJoystick} onPointerCancel={stopJoystick}><div className={styles.worldHud}><strong>Zona Calma</strong><span>Explore e aproxime-se dos pontos de interesse</span></div><button aria-label="Conversar com Arquétipos" className={styles.worldPoint} style={{ left: '22%', top: '30%' }} onClick={() => nearArchetypes && setHub('dialogue')}>◉<small>Arquétipos</small></button><button aria-label="Abrir Melhorias" className={styles.worldPoint} style={{ left: '76%', top: '32%' }} onClick={() => nearUpgrades && setHub('upgrades')}>✦<small>Melhorias</small></button><button aria-label="Entrar no portal" className={styles.worldExit} onClick={() => nearExit && enterRun()}>PORTAL</button>{player}{joystickVisual}<div className={styles.controlHint}>WASD / SETAS <span>ou arraste para mover</span></div><div className={styles.hubActions}>{nearUpgrades && <button onClick={() => setHub('upgrades')}><span>✦ Interagir</span><small>Fortalecer habilidades</small></button>}{nearArchetypes && <button onClick={() => setHub('dialogue')}><span>◌ Interagir</span><small>Iniciar conversa</small></button>}{nearExit && <button onClick={enterRun}><span>◉ Entrar</span><small>Começar uma nova run</small></button>}</div></GameTerrain>;
+  const calm = hub === 'main' && <GameTerrain className={`${styles.world} ${styles.calmWorld}`} onPointerDown={startJoystick} onPointerMove={dragJoystick} onPointerUp={stopJoystick} onPointerCancel={stopJoystick}><div className={styles.worldHud}><strong>Zona Calma</strong><span>Explore os caminhos e visite os lugares</span></div><div className={styles.pathNorthSouth} /><div className={styles.pathEastWest} /><div className={`${styles.place} ${styles.meetingPlace}`}><span className={styles.placeIcon}>◌</span><strong>ENCONTRO</strong><small>Arquétipos</small></div><div className={`${styles.place} ${styles.upgradePlace}`}><span className={styles.placeIcon}>✦</span><strong>SANTUÁRIO</strong><small>Melhorias</small></div><div className={`${styles.place} ${styles.portalPlace}`}><span className={styles.portalGlow}>✧</span><strong>PORTAL</strong><small>Próxima jornada</small></div><button aria-label="Ir até os Arquétipos" className={styles.worldPoint} style={{ left: '22%', top: '30%' }} onClick={() => interactWith('archetypes')}>◉<small>Visitar</small></button><button aria-label="Ir ao santuário de melhorias" className={styles.worldPoint} style={{ left: '76%', top: '32%' }} onClick={() => interactWith('upgrades')}>✦<small>Visitar</small></button><button aria-label="Ir até o portal" className={styles.worldExit} onClick={() => interactWith('portal')}>PORTAL</button>{player}{joystickVisual}<div className={styles.controlHint}>WASD / SETAS <span>ou arraste para mover</span></div><div className={styles.hubActions}>{(nearArchetypes || nearbyPlace === 'archetypes') && <button onClick={() => setHub('dialogue')}><span>◌ Conversar</span><small>Arquétipos</small></button>}{(nearUpgrades || nearbyPlace === 'upgrades') && <button onClick={() => setHub('upgrades')}><span>✦ Melhorias</span><small>Fortalecer habilidades</small></button>}{(nearExit || nearbyPlace === 'portal') && <button onClick={enterRun}><span>◉ Entrar no portal</span><small>Começar uma nova run</small></button>}</div></GameTerrain>;
   const upgrades = hub === 'upgrades' && <><h3>Melhorias</h3><p>Use Insights para fortalecer o próximo ciclo.</p><div className={styles.options}>{button('Foco +1', () => upgrade('focus'), '12 Insights', state.insights < 12)}{button('Resiliência +1', () => upgrade('resilience'), '16 Insights', state.insights < 16)}</div><button className={styles.backButton} onClick={() => setHub('main')}>← Voltar à Zona Calma</button></>;
   const recoveryRequired = state.life <= 0;
   const closeDialogue = () => { setArchetype(null); setDialogueIndex(0); setDialogueHistory([]); };
