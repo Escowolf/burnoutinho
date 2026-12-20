@@ -1,0 +1,45 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!129 &1
+PlayerSettings:
+  m_ObjectHideFlags: 0
+  serializedVersion: 27
+  productGUID: 7b95ab1ec3b34dc891b56b5ca1632d74
+  AndroidProfiler: 0
+  AndroidFilterTouchesWhenObscured: 0
+  AndroidEnableSustainedPerformanceMode: 0
+  defaultScreenOrientation: 4
+  defaultScreenWidth: 1280
+  defaultScreenHeight: 720
+  runInBackground: 1
+  companyName: Burnoutinho
+  productName: Burnoutinho - A Jornada de Neri
+  defaultIsNativeResolution: 1
+  resizableWindow: 1
+  colorSpace: 0
+  scriptingRuntimeVersion: 1
+  apiCompatibilityLevel: 6
+  activeInputHandler: 0
+  applicationIdentifier:
+    Standalone: com.burnoutinho.game
+    Android: com.burnoutinho.game
+    iPhone: com.burnoutinho.game
+  bundleVersion: 0.1.0
+  usePlayerLog: 1
+  allowUnsafeCode: 0
+  useDeterministicCompilation: 1
+  scriptingBackend:
+    Standalone: 0
+    Android: 1
+    iPhone: 0
+  managedStrippingLevel:
+    Standalone: 1
+    Android: 1
+    iPhone: 1
+  il2cppCompilerConfiguration:
+    Android: 1
+    iPhone: 1
+  AndroidTargetArchitectures: 1
+  AndroidMinSdkVersion: 23
+  AndroidTargetSdkVersion: 35
+  iPhoneTargetOSVersionString: 13.0

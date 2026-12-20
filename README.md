@@ -1,6 +1,6 @@
 # Burnoutinho
 
-Jogo narrativo sobre escolhas, reflexão e equilíbrio. Controle Neri pela Zona Calma com WASD ou as setas; no celular, arraste para se mover. Explore os pontos de interesse, entre no portal, resolva os puzzles e acompanhe vida e estresse.
+Jogo narrativo sobre escolhas, reflexão e equilíbrio. Esta pasta mantém a versão web original e inclui `UnityProject/`, uma versão Unity 2D que usa o pacote Pixel Art Top Down fornecido no diretório.
 
 ## Executar
 
@@ -16,3 +16,5 @@ npm run build
 ```
 
 O projeto usa React e Create React App. O jogo começa diretamente na tela jogável.
+
+Para abrir e buildar a versão Unity, consulte [UnityProject/README.md](UnityProject/README.md).
