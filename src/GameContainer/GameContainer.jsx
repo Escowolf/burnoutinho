@@ -18,7 +18,7 @@ function WebSimulation() {
   const [scenario, setScenario] = useState(0);
   const [completedScenarios, setCompletedScenarios] = useState([]);
   const [hub, setHub] = useState('main');
-  const [position, setPosition] = useState({ x: 50, y: 68 });
+  const [position, setPosition] = useState({ x: 48, y: 66 });
   const [facing, setFacing] = useState('down');
   const [isMoving, setIsMoving] = useState(false);
   const [nearbyPlace, setNearbyPlace] = useState(null);
@@ -152,7 +152,7 @@ function WebSimulation() {
     setFacing(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 'right' : 'left') : (dy > 0 ? 'down' : 'up'));
     setIsMoving(true);
     const started = performance.now();
-    const duration = Math.min(1300, Math.max(350, Math.hypot(dx, dy) * 18));
+    const duration = Math.min(2400, Math.max(700, Math.hypot(dx, dy) * 34));
     const animate = (now) => {
       const progress = Math.min(1, (now - started) / duration);
       const eased = progress * progress * (3 - 2 * progress);
