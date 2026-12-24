@@ -96,7 +96,6 @@ public static class ProjectSetup
                            importer.textureCompression != TextureImporterCompression.Uncompressed ||
                            importer.filterMode != FilterMode.Point || importer.mipmapEnabled ||
                            importer.isReadable != needsReadAccess || !importer.alphaIsTransparency ||
-                           importer.maxTextureSize > 512 ||
                            importer.wrapMode != TextureWrapMode.Clamp;
             if (!changed) continue;
             importer.textureType = TextureImporterType.Default;
@@ -105,7 +104,6 @@ public static class ProjectSetup
             importer.mipmapEnabled = false;
             importer.isReadable = needsReadAccess;
             importer.alphaIsTransparency = true;
-            importer.maxTextureSize = 512;
             importer.wrapMode = TextureWrapMode.Clamp;
             importer.SaveAndReimport();
         }
