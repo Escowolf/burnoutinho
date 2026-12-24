@@ -3,14 +3,18 @@
   "version": "0.1.0",
   "homepage": "https://Escowolf.github.io/burnoutinho",
   "private": true,
+  "workspaces": ["web-game"],
   "dependencies": {
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
     "react-scripts": "5.0.1"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build"
+    "start": "npm run dev --workspace web-game",
+    "build": "npm run build --workspace web-game",
+    "test": "npm run test --workspace web-game",
+    "start:legacy": "react-scripts start",
+    "build:legacy": "react-scripts build"
   },
   "eslintConfig": {
     "extends": [

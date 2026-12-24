@@ -1,6 +1,6 @@
 # Burnoutinho
 
-Jogo narrativo sobre escolhas, reflexão e equilíbrio. Esta pasta mantém a versão web original e inclui `UnityProject/`, uma versão Unity 2D que usa o pacote Pixel Art Top Down fornecido no diretório.
+Jogo narrativo sobre escolhas, reflexão e equilíbrio. A versão web atual fica em `web-game/`, com mapa em canvas, cenários, minijogos e personalização do personagem. A versão web anterior permanece em `src/` e a versão Unity 2D em `UnityProject/`.
 
 ## Executar
 
@@ -15,6 +15,8 @@ npm start
 npm run build
 ```
 
-O projeto usa React e Create React App. O jogo começa diretamente na tela jogável.
+Se o npm apresentar o erro `Cannot read properties of null (reading 'edgesOut')`, instale com `npm install --legacy-peer-deps`.
+
+O endereço local aparece no terminal. Para executar a versão web anterior, use `npm run start:legacy`.
 
 Para abrir e buildar a versão Unity, consulte [UnityProject/README.md](UnityProject/README.md).
