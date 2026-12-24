@@ -22,7 +22,7 @@ import { Overlay, PanelTitle, PixelButton } from "./ui";
 export function TitleScreen({ onStart }: { onStart: () => void }) {
   return (
     <Overlay label="Burnoutinho">
-      <img src="/favicon.svg" alt="" className="mx-auto size-16" />
+      <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="mx-auto size-16" />
       <h1 className="mt-3 font-display text-4xl leading-none font-bold text-primary sm:text-5xl">Burnoutinho</h1>
       <p className="mt-1 font-display text-sm font-bold tracking-[0.18em] text-accent uppercase">A jornada de Neri</p>
       <p className="mx-auto mt-4 max-w-sm text-sm text-muted-foreground">

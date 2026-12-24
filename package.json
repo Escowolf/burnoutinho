@@ -12,6 +12,7 @@
   "scripts": {
     "start": "npm run dev --workspace web-game",
     "build": "npm run build --workspace web-game",
+    "build:pages": "npm run build:pages --workspace web-game",
     "test": "npm run test --workspace web-game",
     "start:legacy": "react-scripts start",
     "build:legacy": "react-scripts build"
